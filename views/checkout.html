@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Carrito de compras — StyleStore." />
+  <title>Checkout — StyleStore</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/checkout.css" />
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- ══════════════════════════════════
+       HAMBURGER CONTROL
+  ══════════════════════════════════ -->
+  <input
+    type="checkbox"
+    class="navbar-toggle"
+    id="nav-toggle"
+    aria-hidden="true"
+  />
+
+  <!-- ══════════════════════════════════
+       HEADER
+  ══════════════════════════════════ -->
+  <header class="checkout-header">
+
+    <a href="../index.html" class="btn-back" aria-label="Volver al inicio">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </a>
+
+    <h1 class="checkout-header__title">Checkout</h1>
+
+    <label
+      class="hamburger-lines"
+      for="nav-toggle"
+      aria-label="Abrir menú"
+      role="button"
+      tabindex="0"
+    >
+      <span class="line line1"></span>
+      <span class="line line2"></span>
+      <span class="line line3"></span>  
+    </label>
+
+  </header>
+
+  <!-- ══════════════════════════════════
+       OVERLAY
+  ══════════════════════════════════ -->
+  <label class="nav-overlay" for="nav-toggle" aria-hidden="true"></label>
+
+  <!-- ══════════════════════════════════
+       MENU
+  ══════════════════════════════════ -->
+  <nav class="nav-menu" aria-label="Menú de navegación">
+
+    <label class="nav-menu__close" for="nav-toggle" role="button" tabindex="0" aria-label="Cerrar menú">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="18" y1="6"  x2="6"  y2="18"/>
+        <line x1="6"  y1="6"  x2="18" y2="18"/>
+      </svg>
+      Cerrar
+    </label>
+
+    <a href="../index.html" class="nav-menu__link" aria-label="Ir a Inicio">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      Home
+    </a>
+
+    <a href="checkout.html" class="nav-menu__link active" aria-label="Ir al Carrito" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+      Cart
+    </a>
+
+    <a href="#" class="nav-menu__link" aria-label="Ir a Favoritos">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06
+                 a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78
+                 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+      </svg>
+      Wishlist
+    </a>
+
+    <div class="nav-menu__divider" role="separator"></div>
+
+    <a href="#" class="nav-menu__link" aria-label="Ir a mi Perfil">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+      Profile
+    </a>
+
+  </nav>
+
+  <!-- ══════════════════════════════════
+       CHECKOUT BODY
+  ══════════════════════════════════ -->
+  <main class="checkout-body">
+
+    <!-- CART ITEMS -->
+    <section aria-label="Productos en el carrito">
+      <ul class="cart-items-list" id="cart-list" role="list" aria-label="Lista de productos">
+
+        <!-- Item - Producto estático -->
+        <li role="listitem" id="cart-item-container">
+          <div class="cart-item" data-price="100.99" data-qty="1">
+            <div class="cart-item__img" role="img" aria-label="Light Dress Bless">
+              <img src="../storage/img/Product 1.png" alt="Light Dress Bless" />
+            </div>
+            <div class="cart-item__details">
+              <span class="cart-item__name">Light Dress Bless</span>
+              <span class="cart-item__category">T-Shirt</span>
+              <span class="cart-item__price" aria-live="polite">$100.99</span>
+            </div>
+            <div class="cart-item__right">
+              <button class="cart-item__menu-btn" aria-label="Opciones del producto">
+                <span></span><span></span><span></span>
+              </button>
+              <div class="qty-mini" role="group" aria-label="Cantidad">
+                <button class="qty-mini__btn minus-btn" aria-label="Reducir cantidad" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                </button>
+                <output class="qty-mini__val" aria-live="polite">1</output>
+                <button class="qty-mini__btn plus-btn" aria-label="Aumentar cantidad">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="cart-item-divider" role="separator"></div>
+        </li>
+
+      </ul>
+    </section>
+
+    <!-- SHIPPING INFORMATION -->
+    <section class="shipping-section" aria-label="Información de envío">
+
+      <h2 class="shipping-section__title">Shipping Information</h2>
+
+      <div class="payment-selector" role="button" tabindex="0" aria-label="Cambiar método de pago">
+        <div class="payment-selector__left">
+          <span class="visa-badge" aria-hidden="true">VISA</span>
+          <span class="payment-selector__number">**** **** **** 2143</span>
+        </div>
+        <div class="payment-selector__chevron">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ORDER SUMMARY -->
+    <section class="order-summary" aria-label="Resumen del pedido">
+
+      <div class="summary-row">
+        <span class="summary-row__label">Total (<span id="item-count">1</span> items)</span>
+        <span class="summary-row__val" id="subtotal">$100.99</span>
+      </div>
+
+      <div class="summary-row">
+        <span class="summary-row__label">Shipping Fee</span>
+        <span class="summary-row__val">$0.00</span>
+      </div>
+
+      <div class="summary-row">
+        <span class="summary-row__label">Discount</span>
+        <span class="summary-row__val">$0.00</span>
+      </div>
+
+      <div class="summary-divider" role="separator"></div>
+
+      <div class="summary-total-row">
+        <span class="label">Sub Total</span>
+        <span class="val" id="total-final">$100.99</span>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- PAY BUTTON -->
+  <div class="cta-bar">
+    <label for="pay-toggle" class="btn-pay" aria-label="Pagar $100.99">
+      Pay $100.99
+    </label>
+  </div>
+
+  <!-- Hidden checkbox to control modal (CSS-only approach) -->
+  <input type="checkbox" id="pay-toggle" class="pay-checkbox" />
+
+  <!-- MODAL CONFIRMACIÓN -->
+  <div
+    class="modal-overlay"
+    id="confirm-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirm-title"
+    aria-hidden="true"
+  >
+    <div class="modal-card">
+
+      <div class="modal-card__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+
+      <h2 class="modal-card__title" id="confirm-title">
+        Order Confirmed!
+      </h2>
+
+      <p class="modal-card__subtitle">
+        Your purchase has been processed
+        successfully. You'll receive a confirmation
+        email shortly.
+      </p>
+
+      <span class="modal-card__order-id">
+        Order #ST-2025-00847
+      </span>
+
+      <div class="modal-card__actions">
+        <a href="../index.html" class="btn-modal-primary">
+          Continue Shopping
+        </a>
+        <button class="btn-modal-secondary" id="close-confirm-btn">
+          View My Orders
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
+
