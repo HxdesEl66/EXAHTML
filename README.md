@@ -1,4 +1,4 @@
-# 🛍️ StyleStore – E-commerce de Ropa
+# Chiccraze – E-commerce de Ropa
 
 Proyecto Front-End que simula una experiencia de compra moderna para una tienda de ropa online.
 El objetivo es construir una **interfaz simple, visual y confiable**, priorizando el descubrimiento de productos, la comparación rápida y una ruta clara hacia el checkout.
